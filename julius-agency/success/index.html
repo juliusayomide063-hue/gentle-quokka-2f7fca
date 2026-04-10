@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Booking Received — Julius Agency</title>
+  <meta name="description" content="Your booking request has been received by Julius Agency." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0d1411;
+      --paper:#f7f0e6;
+      --paper-deep:#e6d7c1;
+      --ink:#151515;
+      --gold:#d2a25d;
+      --gold-deep:#b6813d;
+      --moss:#1e342a;
+      --ease:cubic-bezier(.22,1,.36,1);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:"Manrope",sans-serif;
+      background:linear-gradient(180deg, #0d1411 0%, #132019 100%);
+      color:var(--paper);
+      min-height:100vh;
+      display:grid;
+      place-items:center;
+      padding:2rem;
+    }
+    .card{
+      max-width:540px;
+      width:100%;
+      text-align:center;
+      animation:rise .9s var(--ease) both;
+    }
+    @keyframes rise{
+      from{opacity:0;transform:translateY(28px)}
+      to{opacity:1;transform:translateY(0)}
+    }
+    .icon{
+      width:80px;
+      height:80px;
+      border-radius:50%;
+      background:linear-gradient(135deg,var(--gold),#e6bb78);
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      margin-bottom:1.6rem;
+      box-shadow:0 16px 48px rgba(210,162,93,0.32);
+    }
+    .icon svg{width:36px;height:36px}
+    h1{
+      font-family:"Cormorant Garamond",serif;
+      font-size:clamp(2.4rem,6vw,4rem);
+      letter-spacing:-0.02em;
+      line-height:.92;
+      margin:0 0 1rem;
+      color:var(--paper);
+    }
+    p{
+      color:rgba(247,240,230,0.74);
+      line-height:1.7;
+      font-size:1.05rem;
+      margin:0 0 2rem;
+    }
+    .actions{
+      display:flex;
+      flex-wrap:wrap;
+      gap:.8rem;
+      justify-content:center;
+    }
+    .button{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      min-height:50px;
+      padding:0 1.4rem;
+      border-radius:999px;
+      background:linear-gradient(135deg,var(--gold),#e6bb78);
+      color:#101010;
+      font-weight:700;
+      font-family:"Manrope",sans-serif;
+      font-size:1rem;
+      text-decoration:none;
+      border:none;
+      cursor:pointer;
+      box-shadow:0 10px 30px rgba(210,162,93,0.28);
+      transition:transform .25s var(--ease);
+    }
+    .button:hover{transform:translateY(-2px)}
+    .ghost-button{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      min-height:50px;
+      padding:0 1.4rem;
+      border-radius:999px;
+      border:1px solid rgba(247,240,230,0.28);
+      color:var(--paper);
+      background:rgba(255,255,255,0.04);
+      font-family:"Manrope",sans-serif;
+      font-size:1rem;
+      text-decoration:none;
+      cursor:pointer;
+      transition:transform .25s var(--ease);
+    }
+    .ghost-button:hover{transform:translateY(-2px)}
+    .divider{
+      width:60px;
+      height:1px;
+      background:rgba(247,240,230,0.18);
+      margin:2rem auto;
+    }
+    .note{
+      font-size:.9rem;
+      color:rgba(247,240,230,0.5);
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#101010" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="20 6 9 17 4 12"/>
+      </svg>
+    </div>
+    <h1>Booking Request Received</h1>
+    <p>Thank you for reaching out to Julius Agency. We've received your strategy call request and will be in touch within 24 hours to confirm your appointment.</p>
+    <div class="actions">
+      <a href="/" class="button">Back to Home</a>
+      <a href="mailto:juliusayomide063@gmail.com" class="ghost-button">Email Directly</a>
+    </div>
+    <div class="divider"></div>
+    <p class="note">Questions? Reach us at juliusayomide063@gmail.com</p>
+  </div>
+</body>
+</html>

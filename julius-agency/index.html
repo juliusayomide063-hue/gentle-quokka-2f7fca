@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Julius Agency — Email Marketing & Booking Systems</title>
+  <meta name="description" content="Julius Agency builds email marketing systems that turn attention into appointments. Book a strategy call and choose a pricing package." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0d1411;
+      --bg-soft:#132019;
+      --paper:#f7f0e6;
+      --paper-deep:#e6d7c1;
+      --ink:#151515;
+      --gold:#d2a25d;
+      --gold-deep:#b6813d;
+      --moss:#1e342a;
+      --line:rgba(247,240,230,0.14);
+      --line-dark:rgba(18,18,18,0.12);
+      --shadow:0 20px 60px rgba(0,0,0,0.2);
+      --radius:22px;
+      --max:1180px;
+      --ease:cubic-bezier(.22,1,.36,1);
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:"Manrope", sans-serif;
+      color:var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(210,162,93,0.08), transparent 26%),
+        radial-gradient(circle at bottom right, rgba(30,52,42,0.08), transparent 30%),
+        var(--paper);
+      overflow-x:hidden;
+    }
+
+    img{max-width:100%;display:block}
+    a{color:inherit;text-decoration:none}
+    button,input,select,textarea{font:inherit}
+    .container{width:min(calc(100% - 2rem), var(--max));margin:0 auto}
+    .section{padding:6rem 0;position:relative}
+    .section-header{max-width:760px;margin-bottom:2rem}
+    .section-tag{
+      display:inline-block;
+      font-size:.78rem;
+      letter-spacing:.18em;
+      text-transform:uppercase;
+      color:var(--gold-deep);
+      margin-bottom:.9rem;
+    }
+    h1,h2,h3,.brand-name{
+      font-family:"Cormorant Garamond", serif;
+      line-height:.94;
+      margin:0;
+      font-weight:600;
+    }
+    h2{
+      font-size:clamp(2.3rem, 5vw, 4.4rem);
+      letter-spacing:-0.03em;
+    }
+    h3{
+      font-size:clamp(1.5rem, 2vw, 2rem);
+      letter-spacing:-0.02em;
+    }
+    p{
+      margin:0;
+      line-height:1.7;
+      color:rgba(21,21,21,0.78);
+      font-size:1rem;
+    }
+
+    .site-header{
+      position:fixed;
+      inset:0 0 auto 0;
+      z-index:20;
+      transition:background .35s var(--ease), backdrop-filter .35s var(--ease), border-color .35s var(--ease);
+    }
+    .site-header.scrolled{
+      background:rgba(13,20,17,0.72);
+      backdrop-filter:blur(18px);
+      border-bottom:1px solid rgba(255,255,255,0.08);
+    }
+    .nav{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:1rem;
+      padding:1rem 0;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:.9rem;
+      color:var(--paper);
+      min-width:0;
+    }
+    .brand svg{width:46px;height:46px;flex:0 0 auto}
+    .brand-word{
+      display:flex;
+      flex-direction:column;
+      line-height:1;
+    }
+    .brand-word strong{
+      font-size:1rem;
+      letter-spacing:.18em;
+      text-transform:uppercase;
+      font-weight:800;
+    }
+    .brand-word span{
+      font-size:.72rem;
+      letter-spacing:.12em;
+      text-transform:uppercase;
+      opacity:.72;
+      margin-top:.25rem;
+    }
+
+    .nav-links{
+      display:flex;
+      align-items:center;
+      gap:1.5rem;
+      color:rgba(247,240,230,0.84);
+      font-size:.96rem;
+    }
+    .nav-links a{
+      position:relative;
+    }
+    .nav-links a::after{
+      content:"";
+      position:absolute;
+      left:0;
+      bottom:-.35rem;
+      width:100%;
+      height:1px;
+      transform:scaleX(0);
+      transform-origin:left;
+      background:var(--gold);
+      transition:transform .35s var(--ease);
+    }
+    .nav-links a:hover::after{transform:scaleX(1)}
+
+    .button,
+    .ghost-button{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:.7rem;
+      min-height:50px;
+      padding:0 1.2rem;
+      border-radius:999px;
+      border:1px solid transparent;
+      cursor:pointer;
+      transition:transform .25s var(--ease), background .25s var(--ease), color .25s var(--ease), border-color .25s var(--ease), box-shadow .25s var(--ease);
+      white-space:nowrap;
+    }
+    .button{
+      background:linear-gradient(135deg, var(--gold), #e6bb78);
+      color:#101010;
+      font-weight:700;
+      box-shadow:0 10px 30px rgba(210,162,93,0.28);
+    }
+    .button:hover,
+    .ghost-button:hover{
+      transform:translateY(-2px);
+    }
+    .ghost-button{
+      border-color:rgba(247,240,230,0.28);
+      color:var(--paper);
+      background:rgba(255,255,255,0.04);
+      backdrop-filter:blur(8px);
+    }
+
+    .menu-toggle{
+      display:none;
+      width:46px;
+      height:46px;
+      border-radius:50%;
+      border:1px solid rgba(255,255,255,0.18);
+      background:rgba(255,255,255,0.05);
+      color:var(--paper);
+      align-items:center;
+      justify-content:center;
+      cursor:pointer;
+    }
+
+    .hero{
+      position:relative;
+      min-height:100vh;
+      display:grid;
+      align-items:end;
+      color:var(--paper);
+      overflow:hidden;
+      background:var(--bg);
+    }
+    .hero-media{
+      position:absolute;
+      inset:0;
+      background:
+        linear-gradient(90deg, rgba(8,12,10,0.82) 0%, rgba(8,12,10,0.44) 48%, rgba(8,12,10,0.2) 100%),
+        linear-gradient(180deg, rgba(8,12,10,0.34) 0%, rgba(8,12,10,0.62) 100%),
+        url("https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1600&q=80") center center / cover no-repeat;
+      transform:scale(1.05);
+      animation:heroFloat 16s ease-in-out infinite alternate;
+    }
+    .hero::after{
+      content:"";
+      position:absolute;
+      inset:auto 0 0 0;
+      height:150px;
+      background:linear-gradient(to bottom, rgba(13,20,17,0), rgba(13,20,17,0.6));
+      pointer-events:none;
+    }
+    @keyframes heroFloat{
+      0%{transform:scale(1.05) translateY(0)}
+      100%{transform:scale(1.11) translateY(-10px)}
+    }
+    .hero-inner{
+      position:relative;
+      z-index:1;
+      width:min(calc(100% - 2rem), var(--max));
+      margin:0 auto;
+      padding:9rem 0 4.5rem;
+    }
+    .hero-copy{
+      max-width:720px;
+      animation:rise .95s var(--ease) both;
+    }
+    @keyframes rise{
+      from{opacity:0;transform:translateY(24px)}
+      to{opacity:1;transform:translateY(0)}
+    }
+    .hero-mark{
+      display:flex;
+      align-items:center;
+      gap:1rem;
+      margin-bottom:1rem;
+    }
+    .hero-mark svg{
+      width:70px;
+      height:70px;
+      filter:drop-shadow(0 10px 25px rgba(0,0,0,0.26));
+    }
+    .brand-name{
+      font-size:clamp(3.2rem, 10vw, 8rem);
+      letter-spacing:.09em;
+      text-transform:uppercase;
+      line-height:.88;
+      color:var(--paper);
+      text-wrap:balance;
+    }
+    .hero h1{
+      margin-top:1rem;
+      max-width:650px;
+      font-size:clamp(1.6rem, 3.3vw, 2.6rem);
+      line-height:1.06;
+      color:var(--paper-deep);
+    }
+    .hero p{
+      margin-top:1rem;
+      max-width:600px;
+      color:rgba(247,240,230,0.82);
+      font-size:1.05rem;
+    }
+    .hero-actions{
+      display:flex;
+      flex-wrap:wrap;
+      gap:.9rem;
+      margin-top:1.8rem;
+    }
+
+    .intro{
+      background:
+        radial-gradient(circle at 15% 20%, rgba(210,162,93,0.08), transparent 24%),
+        linear-gradient(180deg, #f7f0e6, #f2e7d7);
+    }
+    .service-list{
+      display:grid;
+      grid-template-columns:repeat(3, 1fr);
+      gap:2rem;
+      margin-top:2.2rem;
+    }
+    .service-item{
+      padding:1.2rem 0 0;
+      border-top:1px solid var(--line-dark);
+    }
+    .service-item .num{
+      font-size:.78rem;
+      letter-spacing:.22em;
+      text-transform:uppercase;
+      color:var(--gold-deep);
+      margin-bottom:.8rem;
+      display:block;
+    }
+    .service-item p{margin-top:.8rem}
+
+    .pricing{
+      background:
+        linear-gradient(180deg, rgba(19,32,25,0.98), rgba(11,18,14,1)),
+        radial-gradient(circle at 80% 15%, rgba(210,162,93,0.14), transparent 22%);
+      color:var(--paper);
+    }
+    .pricing p{color:rgba(247,240,230,0.76)}
+    .pricing-grid{
+      display:grid;
+      grid-template-columns:repeat(3, 1fr);
+      gap:2rem;
+      margin-top:2.4rem;
+    }
+    .price-tier{
+      padding:0 0 1.2rem;
+      border-top:1px solid var(--line);
+      border-bottom:1px solid var(--line);
+      position:relative;
+    }
+    .price-tier.featured::before{
+      content:"Most booked";
+      position:absolute;
+      top:-.85rem;
+      left:0;
+      font-size:.72rem;
+      letter-spacing:.16em;
+      text-transform:uppercase;
+      color:var(--gold);
+      background:var(--bg);
+      padding:0 .35rem 0 0;
+    }
+    .price-tier h3{padding-top:1.2rem}
+    .price{
+      display:flex;
+      align-items:flex-end;
+      gap:.35rem;
+      margin:.9rem 0 1rem;
+      font-family:"Cormorant Garamond", serif;
+      font-size:clamp(2.7rem, 4vw, 4rem);
+      color:var(--gold);
+      line-height:.88;
+    }
+    .price span{
+      font-family:"Manrope", sans-serif;
+      font-size:.95rem;
+      color:rgba(247,240,230,0.68);
+      margin-bottom:.55rem;
+    }
+    .features{
+      list-style:none;
+      margin:1rem 0 1.5rem;
+      padding:0;
+      display:grid;
+      gap:.75rem;
+    }
+    .features li{
+      color:rgba(247,240,230,0.84);
+      padding-left:1.15rem;
+      position:relative;
+    }
+    .features li::before{
+      content:"";
+      width:6px;
+      height:6px;
+      border-radius:50%;
+      background:var(--gold);
+      position:absolute;
+      left:0;
+      top:.6rem;
+    }
+    .tier-action{
+      margin-top:auto;
+    }
+
+    .booking{
+      background:
+        radial-gradient(circle at 10% 10%, rgba(210,162,93,0.12), transparent 22%),
+        linear-gradient(180deg, #f3e9db, #f7f0e6);
+    }
+    .booking-wrap{
+      display:grid;
+      grid-template-columns:1fr 1.15fr;
+      gap:3rem;
+      align-items:start;
+    }
+    .booking-copy{
+      position:sticky;
+      top:96px;
+    }
+    .contact-mail{
+      display:inline-block;
+      margin-top:1.2rem;
+      font-weight:700;
+      color:#80562a;
+      border-bottom:1px solid rgba(128,86,42,0.35);
+      padding-bottom:.15rem;
+    }
+    .booking-form{
+      background:rgba(255,255,255,0.6);
+      border:1px solid rgba(21,21,21,0.08);
+      border-radius:var(--radius);
+      padding:1.4rem;
+      box-shadow:var(--shadow);
+      backdrop-filter:blur(10px);
+    }
+    .form-grid{
+      display:grid;
+      grid-template-columns:repeat(2, 1fr);
+      gap:1rem;
+    }
+    .field{
+      display:grid;
+      gap:.45rem;
+    }
+    .field.full{grid-column:1 / -1}
+    label{
+      font-size:.84rem;
+      letter-spacing:.06em;
+      text-transform:uppercase;
+      color:rgba(21,21,21,0.62);
+    }
+    input, select, textarea{
+      width:100%;
+      border:1px solid rgba(21,21,21,0.12);
+      border-radius:16px;
+      background:rgba(255,255,255,0.78);
+      min-height:54px;
+      padding:0 1rem;
+      color:var(--ink);
+      outline:none;
+      transition:border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+    }
+    textarea{
+      min-height:132px;
+      padding:1rem;
+      resize:vertical;
+    }
+    input:focus, select:focus, textarea:focus{
+      border-color:rgba(210,162,93,0.8);
+      box-shadow:0 0 0 4px rgba(210,162,93,0.16);
+    }
+    .form-actions{
+      display:flex;
+      flex-wrap:wrap;
+      align-items:center;
+      gap:.8rem;
+      margin-top:1rem;
+    }
+    .submit-button{
+      border:none;
+      min-width:220px;
+    }
+    .tiny-note{
+      font-size:.88rem;
+      color:rgba(21,21,21,0.62);
+    }
+
+    /* Success page styles */
+    .success-state {
+      display:none;
+      text-align:center;
+      padding:2rem 1rem;
+    }
+    .success-state.show { display:block; }
+    .success-icon {
+      width:64px;
+      height:64px;
+      border-radius:50%;
+      background:linear-gradient(135deg, var(--gold), #e6bb78);
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      margin-bottom:1.2rem;
+      box-shadow:0 10px 30px rgba(210,162,93,0.28);
+    }
+    .success-icon svg { width:28px; height:28px; }
+    .success-state h3 {
+      margin-bottom:.6rem;
+      color:var(--moss);
+    }
+    .success-state p { color:rgba(21,21,21,0.7); max-width:340px; margin:0 auto; }
+
+    .contact{
+      background:
+        linear-gradient(180deg, #121a16, #0b110e),
+        radial-gradient(circle at 15% 20%, rgba(210,162,93,0.15), transparent 24%);
+      color:var(--paper);
+    }
+    .contact p{color:rgba(247,240,230,0.76)}
+    .contact-row{
+      display:flex;
+      align-items:flex-end;
+      justify-content:space-between;
+      gap:2rem;
+      border-top:1px solid var(--line);
+      padding-top:1.6rem;
+      margin-top:2rem;
+    }
+    .contact-email{
+      font-family:"Cormorant Garamond", serif;
+      font-size:clamp(2rem, 4vw, 4rem);
+      color:var(--gold);
+      line-height:.95;
+      word-break:break-word;
+    }
+    .contact-cta{
+      display:flex;
+      gap:.8rem;
+      flex-wrap:wrap;
+    }
+
+    footer{
+      padding:1.2rem 0 2rem;
+      background:#0b110e;
+      color:rgba(247,240,230,0.6);
+      font-size:.92rem;
+    }
+    .footer-row{
+      display:flex;
+      justify-content:space-between;
+      gap:1rem;
+      flex-wrap:wrap;
+      border-top:1px solid rgba(255,255,255,0.08);
+      padding-top:1rem;
+    }
+
+    .reveal{
+      opacity:0;
+      transform:translateY(26px);
+      transition:opacity .7s var(--ease), transform .7s var(--ease);
+    }
+    .reveal.visible{
+      opacity:1;
+      transform:translateY(0);
+    }
+
+    @media (max-width: 980px){
+      .service-list,
+      .pricing-grid,
+      .booking-wrap{
+        grid-template-columns:1fr;
+      }
+      .booking-copy{position:static}
+      .pricing-grid{gap:2.5rem}
+      .contact-row{
+        flex-direction:column;
+        align-items:flex-start;
+      }
+    }
+
+    @media (max-width: 820px){
+      .menu-toggle{display:flex}
+      .nav-links{
+        position:absolute;
+        top:100%;
+        left:1rem;
+        right:1rem;
+        display:grid;
+        gap:1rem;
+        padding:1rem;
+        background:rgba(13,20,17,0.94);
+        backdrop-filter:blur(18px);
+        border:1px solid rgba(255,255,255,0.08);
+        border-radius:22px;
+        transform-origin:top;
+        transform:scaleY(.92);
+        opacity:0;
+        pointer-events:none;
+        transition:opacity .24s ease, transform .24s ease;
+      }
+      .nav-links.open{
+        opacity:1;
+        transform:scaleY(1);
+        pointer-events:auto;
+      }
+    }
+
+    @media (max-width: 700px){
+      .section{padding:4.5rem 0}
+      .hero-inner{padding:8rem 0 3.5rem}
+      .hero-mark svg{width:58px;height:58px}
+      .form-grid{grid-template-columns:1fr}
+      .button,.ghost-button{width:100%}
+      .hero-actions{width:100%}
+      .brand-word span{display:none}
+      .contact-email{font-size:1.75rem}
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header" id="siteHeader">
+    <div class="container">
+      <nav class="nav">
+        <a href="#home" class="brand" aria-label="Julius Agency home">
+          <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="50" cy="50" r="47" stroke="url(#grad1)" stroke-width="2.5"/>
+            <path d="M35 25h26v5H41v36c0 7-4 12-11 12-3 0-6-.8-8.5-2.5l2.2-4.7c1.8 1 3.4 1.5 5.1 1.5 4.1 0 6.2-2.4 6.2-7.3V25Z" fill="url(#grad1)"/>
+            <path d="M63 72 53 45h5.9l6.9 19.8L72.7 45h5.8L68.4 72H63Z" fill="url(#grad1)"/>
+            <defs>
+              <linearGradient id="grad1" x1="20" y1="20" x2="80" y2="80" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#F1C683"/>
+                <stop offset="1" stop-color="#B6813D"/>
+              </linearGradient>
+            </defs>
+          </svg>
+          <span class="brand-word">
+            <strong>Julius Agency</strong>
+            <span>Email Marketing</span>
+          </span>
+        </a>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <path d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+        </button>
+
+        <div class="nav-links" id="navLinks">
+          <a href="#services">Services</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#booking">Booking</a>
+          <a href="#contact">Contact</a>
+          <a href="#booking" class="button">Book a Call</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-media" aria-hidden="true"></div>
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <div class="hero-mark">
+            <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <circle cx="50" cy="50" r="47" stroke="url(#grad2)" stroke-width="2.5"/>
+              <path d="M35 25h26v5H41v36c0 7-4 12-11 12-3 0-6-.8-8.5-2.5l2.2-4.7c1.8 1 3.4 1.5 5.1 1.5 4.1 0 6.2-2.4 6.2-7.3V25Z" fill="url(#grad2)"/>
+              <path d="M63 72 53 45h5.9l6.9 19.8L72.7 45h5.8L68.4 72H63Z" fill="url(#grad2)"/>
+              <defs>
+                <linearGradient id="grad2" x1="20" y1="20" x2="80" y2="80" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#F1C683"/>
+                  <stop offset="1" stop-color="#B6813D"/>
+                </linearGradient>
+              </defs>
+            </svg>
+            <div class="brand-name">Julius Agency</div>
+          </div>
+          <h1>Email marketing built to turn opens, clicks, and conversations into booked appointments.</h1>
+          <p>From campaign strategy to automation and booking-ready funnels, Julius Agency helps service brands sell with clarity and follow-up that actually converts.</p>
+          <div class="hero-actions">
+            <a href="#booking" class="button">Book Your Strategy Call</a>
+            <a href="#pricing" class="ghost-button">View Pricing Packages</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section intro reveal" id="services">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">What we do</span>
+          <h2>Email marketing services designed for brands that want more bookings.</h2>
+          <p>Julius Agency combines message strategy, persuasive copy, and simple booking flows so your audience moves from interest to action without confusion.</p>
+        </div>
+
+        <div class="service-list">
+          <article class="service-item">
+            <span class="num">01 / Campaign Strategy</span>
+            <h3>Offer positioning that makes the next step obvious.</h3>
+            <p>We map your email journey around your service, audience, and booking goal so every campaign leads somewhere intentional.</p>
+          </article>
+
+          <article class="service-item">
+            <span class="num">02 / Automation</span>
+            <h3>Sequences that follow up while you focus on delivery.</h3>
+            <p>Welcome emails, nurture flows, abandoned inquiry follow-up, and appointment reminders built to keep prospects moving.</p>
+          </article>
+
+          <article class="service-item">
+            <span class="num">03 / Booking Funnels</span>
+            <h3>Booking pages and call requests that feel premium.</h3>
+            <p>We shape the moment of conversion with cleaner forms, clearer packages, and a smoother path to a confirmed call.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section pricing reveal" id="pricing">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Pricing Packages</span>
+          <h2>Choose the package that fits your stage.</h2>
+          <p>Every package is built around email marketing with booking intent, whether you need a clean start or a more complete growth system.</p>
+        </div>
+
+        <div class="pricing-grid">
+          <article class="price-tier">
+            <h3>Starter</h3>
+            <div class="price">$350 <span>/ project</span></div>
+            <p>For new or solo brands that need a polished email presence and a simple booking path.</p>
+            <ul class="features">
+              <li>1 campaign strategy session</li>
+              <li>3 branded email templates</li>
+              <li>1 welcome sequence</li>
+              <li>Basic booking page setup</li>
+            </ul>
+            <div class="tier-action">
+              <button class="button" data-package="Starter">Book Starter</button>
+            </div>
+          </article>
+
+          <article class="price-tier featured">
+            <h3>Growth</h3>
+            <div class="price">$850 <span>/ month</span></div>
+            <p>For brands ready to convert more leads with consistent campaigns and stronger automation.</p>
+            <ul class="features">
+              <li>Monthly strategy & reporting</li>
+              <li>4 campaign emails per month</li>
+              <li>2 automated sequences</li>
+              <li>Booking funnel refinement</li>
+            </ul>
+            <div class="tier-action">
+              <button class="button" data-package="Growth">Book Growth</button>
+            </div>
+          </article>
+
+          <article class="price-tier">
+            <h3>Authority</h3>
+            <div class="price">$1,500 <span>/ month</span></div>
+            <p>For premium service brands that want full email support, stronger systems, and higher-value bookings.</p>
+            <ul class="features">
+              <li>Weekly strategic support</li>
+              <li>8 campaign emails per month</li>
+              <li>Advanced segmentation & automations</li>
+              <li>Premium booking flow optimization</li>
+            </ul>
+            <div class="tier-action">
+              <button class="button" data-package="Authority">Book Authority</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section booking reveal" id="booking">
+      <div class="container">
+        <div class="booking-wrap">
+          <div class="booking-copy">
+            <span class="section-tag">Book Julius Agency</span>
+            <h2>Request your strategy call.</h2>
+            <p>Pick a package, choose a preferred date, and send your details. Julius Agency will follow up to confirm your appointment.</p>
+            <a class="contact-mail" href="mailto:juliusayomide063@gmail.com">juliusayomide063@gmail.com</a>
+          </div>
+
+          <div>
+            <!-- Netlify Forms: the hidden input and data-netlify attr enable form submissions via Netlify -->
+            <form
+              class="booking-form"
+              id="bookingForm"
+              name="booking"
+              method="POST"
+              data-netlify="true"
+              data-netlify-honeypot="bot-field"
+              action="/success"
+            >
+              <!-- Required hidden field for Netlify Forms -->
+              <input type="hidden" name="form-name" value="booking" />
+              <!-- Honeypot spam protection - hidden from real users -->
+              <p style="display:none">
+                <label>Don't fill this out if you're human: <input name="bot-field" /></label>
+              </p>
+
+              <div class="form-grid">
+                <div class="field">
+                  <label for="name">Full name</label>
+                  <input id="name" name="name" type="text" placeholder="Your name" required>
+                </div>
+
+                <div class="field">
+                  <label for="email">Email address</label>
+                  <input id="email" name="email" type="email" placeholder="you@example.com" required>
+                </div>
+
+                <div class="field">
+                  <label for="business">Business name</label>
+                  <input id="business" name="business" type="text" placeholder="Your business">
+                </div>
+
+                <div class="field">
+                  <label for="package">Package</label>
+                  <select id="package" name="package" required>
+                    <option value="">Select a package</option>
+                    <option value="Starter">Starter — $350/project</option>
+                    <option value="Growth">Growth — $850/month</option>
+                    <option value="Authority">Authority — $1,500/month</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label for="date">Preferred date</label>
+                  <input id="date" name="date" type="date" required>
+                </div>
+
+                <div class="field">
+                  <label for="time">Preferred time</label>
+                  <select id="time" name="time" required>
+                    <option value="">Select a time</option>
+                    <option>09:00 AM</option>
+                    <option>11:00 AM</option>
+                    <option>01:00 PM</option>
+                    <option>03:00 PM</option>
+                    <option>05:00 PM</option>
+                  </select>
+                </div>
+
+                <div class="field full">
+                  <label for="notes">Project notes</label>
+                  <textarea id="notes" name="notes" placeholder="Tell Julius Agency about your offer, audience, and what you want email marketing to achieve."></textarea>
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="button submit-button">Request Strategy Call</button>
+                <span class="tiny-note">We'll confirm your booking within 24 hours.</span>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact reveal" id="contact">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Contact</span>
+          <h2>Ready to talk about your email marketing?</h2>
+          <p>If you already know what you need, send your brief directly and Julius Agency will reply with the next step.</p>
+        </div>
+
+        <div class="contact-row">
+          <a class="contact-email" href="mailto:juliusayomide063@gmail.com">juliusayomide063@gmail.com</a>
+          <div class="contact-cta">
+            <a href="mailto:juliusayomide063@gmail.com?subject=Inquiry%20for%20Julius%20Agency" class="button">Email Julius Agency</a>
+            <a href="#booking" class="ghost-button">Book a Strategy Call</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-row">
+        <span>© 2026 Julius Agency</span>
+        <span>Email marketing • Automation • Booking systems</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const header = document.getElementById('siteHeader');
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    const packageSelect = document.getElementById('package');
+    const dateInput = document.getElementById('date');
+
+    // Set minimum date to today
+    const today = new Date();
+    dateInput.min = today.toISOString().split('T')[0];
+
+    // Sticky header
+    window.addEventListener('scroll', () => {
+      header.classList.toggle('scrolled', window.scrollY > 24);
+    });
+
+    // Mobile menu toggle
+    menuToggle.addEventListener('click', () => {
+      const open = navLinks.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(open));
+    });
+
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // Pricing button auto-selects package & scrolls to booking form
+    document.querySelectorAll('[data-package]').forEach(button => {
+      button.addEventListener('click', () => {
+        packageSelect.value = button.dataset.package;
+        document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+
+    // Scroll reveal animation
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.18 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
