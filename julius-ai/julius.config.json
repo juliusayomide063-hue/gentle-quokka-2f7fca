@@ -1,0 +1,50 @@
+{
+  "workspace": "Julius AI",
+  "version": "0.1.0",
+  "mode": {
+    "current": "ONLINE",
+    "offline_fallback": "Use local files, cached research, and local project resources only. Never simulate live research or scouting when offline."
+  },
+  "modules": {
+    "fiverr_research": {
+      "data_policy": "Metrics unavailable outside Fiverr are labeled 'unavailable' with source and research date. No fabricated statistics. No ranking guarantees."
+    },
+    "website_builder": {
+      "stack": "Wix + Velo where appropriate",
+      "requires": ["sitemap_before_build", "wireframe_before_build"]
+    },
+    "website_auditor": {
+      "honesty_policy": "Only mark checks as verified when actually fetched and inspected. Unverifiable checks are labeled so."
+    },
+    "business_scout": {
+      "schedule": {
+        "enabled": false,
+        "interval": null,
+        "note": "Scheduling requires an external runner. Configure here; Julius records the intent but does not fake runs."
+      },
+      "safety": {
+        "unsolicited_messaging": false,
+        "form_submission": false,
+        "purchases": false,
+        "rate_limit_respected": true
+      }
+    },
+    "pdf_studio": {
+      "output_check": "Every PDF is opened and verified before delivery."
+    }
+  },
+  "defaults": {
+    "palette": {
+      "navy": "#0B1026",
+      "navy2": "#131A3A",
+      "violet": "#7C5CFF",
+      "electric": "#3D7BFF",
+      "cyan": "#38D6FF",
+      "white": "#F7F9FF"
+    },
+    "typography": {
+      "headings": "Sora, Segoe UI, sans-serif",
+      "body": "Inter, Segoe UI, sans-serif"
+    }
+  }
+}

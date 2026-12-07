@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Julius AI — Business Intelligence Workspace</title>
+<meta name="description" content="Julius AI: Fiverr research, website audits, PDF studio, business scouting, and project management workspace.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">J</div>
+      <div class="brand-text">
+        <span class="brand-name">Julius AI</span>
+        <span class="brand-sub">Business Intelligence</span>
+      </div>
+    </div>
+    <nav class="nav" id="nav" aria-label="Modules"></nav>
+    <div class="mode-card" id="mode-card">
+      <div class="mode-row">
+        <span class="mode-dot online" id="mode-dot"></span>
+        <span id="mode-label">ONLINE MODE</span>
+      </div>
+      <button class="mode-toggle" id="mode-toggle" type="button">Switch to offline</button>
+      <p class="mode-note" id="mode-note">Live web research, auditing, and scouting enabled. Offline uses local files and cached research only.</p>
+    </div>
+  </aside>
+
+  <div class="overlay" id="overlay" hidden></div>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="icon-btn menu-btn" id="menu-btn" aria-label="Toggle navigation">☰</button>
+      <div class="topbar-title">
+        <h1 id="view-title">Overview</h1>
+        <p id="view-sub" class="view-sub">Your workspace at a glance</p>
+      </div>
+      <div class="topbar-actions">
+        <input class="global-search" id="global-search" type="search" placeholder="Search workspace…" aria-label="Search workspace">
+      </div>
+    </header>
+    <section class="view" id="view" aria-live="polite"></section>
+    <footer class="footer">
+      <span>Julius AI workspace · local-first</span>
+      <span id="footer-note">No fabricated data. Unavailable metrics are labeled, never invented.</span>
+    </footer>
+  </main>
+</div>
+<div id="toast-root" class="toast-root" aria-live="assertive"></div>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

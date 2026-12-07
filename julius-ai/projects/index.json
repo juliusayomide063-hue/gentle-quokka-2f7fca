@@ -1,0 +1,13 @@
+{
+  "projects": [
+    {
+      "id": "example-site-refresh",
+      "name": "Example — Local Business Site Refresh",
+      "client": "Sample Client",
+      "status": "active",
+      "created": "2026-01-12",
+      "modules": ["website_auditor", "website_builder"],
+      "memory": "projects/example-site-refresh/MEMORY.md"
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+[
+  {
+    "id": "demo-p01",
+    "name": "Northwind Coffee Roasters",
+    "website": "https://example-northwind-coffee.com",
+    "category": "Food & Beverage / E-commerce",
+    "product": "Specialty coffee subscriptions",
+    "observations": "No SSL badge shown at checkout entry; product pages lack structured data; blog last updated 2023.",
+    "missing": ["HTTPS trust badge", "Product schema markup", "Email capture form"],
+    "opportunities": ["Abandoned-cart email flow", "Subscription landing page", "Local SEO"],
+    "serviceFit": ["Email marketing", "SEO", "Landing pages"],
+    "evidence": "Fetched 2026-01-12 via public site inspection; no structured-data markup found in HTML head.",
+    "priority": "High",
+    "status": "New",
+    "notes": "",
+    "researchDate": "2026-01-12"
+  },
+  {
+    "id": "demo-p02",
+    "name": "Atlas Dental Studio",
+    "website": "https://example-atlas-dental.com",
+    "category": "Healthcare / Local services",
+    "product": "Dental clinic services",
+    "observations": "No online booking link visible; contact form is mailto-only; mobile nav requires horizontal scroll.",
+    "missing": ["Online booking", "Working contact form", "Mobile nav fix"],
+    "opportunities": ["Website redesign", "CRM + booking integration", "Google Business profile optimization"],
+    "serviceFit": ["Website redesign", "CRM implementation"],
+    "evidence": "Fetched 2026-01-12 via public site inspection; contact section uses mailto: link only.",
+    "priority": "Medium",
+    "status": "Reviewing",
+    "notes": "Check whether they already use a practice-management CRM before proposing.",
+    "researchDate": "2026-01-12"
+  },
+  {
+    "id": "demo-p03",
+    "name": "Lumen Interiors",
+    "website": "https://example-lumen-interiors.com",
+    "category": "Home services / Design",
+    "product": "Interior design consultations",
+    "observations": "Hero image is 4.8 MB unoptimized; no portfolio page; Instagram feed not linked.",
+    "missing": ["Portfolio", "Image optimization", "Social links"],
+    "opportunities": ["Portfolio build", "Performance pass", "Social media marketing"],
+    "serviceFit": ["Website redesign", "Social media marketing"],
+    "evidence": "Fetched 2026-01-12 via public site inspection; hero <img> tag declares 4.8 MB source file.",
+    "priority": "Low",
+    "status": "New",
+    "notes": "",
+    "researchDate": "2026-01-12"
+  }
+]
